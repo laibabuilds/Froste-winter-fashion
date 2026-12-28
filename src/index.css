@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --theme-bg: #efece7;
+  --theme-surface: #e5e0d8;
+  --theme-ink: #24201e;
+  --theme-muted: #665e57;
+  --theme-accent: #9a744b;
+  --theme-accent-soft: #d8ccbc;
+  --theme-line: rgba(36, 32, 30, 0.14);
+  --theme-glow: rgba(196, 172, 140, 0.28);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  background-color: var(--theme-bg);
+  color: var(--theme-ink);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-ink);
+  transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.theme-surface {
+  transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active [role="button"],
+  body.custom-cursor-active [data-cursor] {
+    cursor: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(36, 32, 30, 0.24);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(36, 32, 30, 0.42);
+}
+
+@keyframes iceImpactShake {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  20% { transform: translate3d(-4px, 2px, 0) scale(0.992); }
+  45% { transform: translate3d(4px, -2px, 0) scale(1.006); }
+  70% { transform: translate3d(-2px, 1px, 0) scale(0.998); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.animate-ice-shake {
+  animation: iceImpactShake 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes alpineDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1%, -0.5%, 0);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background-color: var(--theme-accent);
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
